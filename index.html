@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relationship Smorgasbord</title>
+  <meta name="description" content="Describe your relationships facet by facet, as a sunburst chart.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria="language">
+      <button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    </div>
+    <h1 data-i18n="heading">Relationship Smorgasbord</h1>
+    <p class="lead" data-i18n-html="leadHtml">Which ingredients belong in this relationship? Click a facet to switch between
+      <span class="chip yes">Yes</span> <span class="chip maybe">Maybe</span>
+      <span class="chip no">No</span> and <span style="white-space:nowrap"><span class="chip none">open</span>.</span></p>
+  </header>
+
+  <main>
+    <div class="toolbar" role="toolbar" aria-label="Actions" data-i18n-aria="actions">
+      <label class="name">
+        <span class="sr-only" data-i18n="nameLabel">Relationship name</span>
+        <input id="title" type="text" placeholder="Relationship name (optional)" data-i18n-placeholder="namePlaceholder" maxlength="60">
+      </label>
+      <div class="buttons">
+        <button id="btn-png" type="button" data-i18n="savePng">Save image</button>
+        <button id="btn-link" type="button" data-i18n="copyLink">Copy link</button>
+        <button id="btn-export" type="button" data-i18n="export">Export</button>
+        <button id="btn-import" type="button" data-i18n="import">Import</button>
+        <button id="btn-compare" type="button" data-i18n="compare">Compare…</button>
+        <button id="btn-reset" type="button" class="danger" data-i18n="reset">Reset</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+        <input id="file-compare" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <div id="compare-bar" class="compare-bar" hidden>
+      <p class="compare-head" data-i18n-html="compareHeadHtml">Comparing <strong id="cmp-name-a"></strong> with <strong id="cmp-name-b"></strong>.
+        Clicks still change <span id="cmp-name-a2"></span>.</p>
+      <ul class="legend" aria-label="Legend" data-i18n-aria="legend">
+        <li><span class="dot agree-yes"></span><span data-i18n="bothYes">Both Yes</span></li>
+        <li><span class="dot agree-maybe"></span><span data-i18n="bothMaybe">Both Maybe</span></li>
+        <li><span class="dot agree-no"></span><span data-i18n="bothNo">Both No</span></li>
+        <li><span class="dot talk"></span><span data-i18n="maybeVs">Maybe vs. Yes/No</span></li>
+        <li><span class="dot conflict"></span><span data-i18n="yesVsNo">Yes vs. No</span></li>
+        <li><span class="dot partial"></span><span data-i18n="onlyOne">Only one answered</span></li>
+      </ul>
+      <div class="buttons">
+        <button id="btn-swap" type="button">Edit the other one</button>
+        <button id="btn-compare-close" type="button" data-i18n="endCompare">End comparison</button>
+      </div>
+    </div>
+
+    <dialog id="compare-dialog" aria-labelledby="cmp-dlg-title">
+      <form method="dialog">
+        <h2 id="cmp-dlg-title" data-i18n="dlgTitle">Compare with another profile</h2>
+        <p data-i18n="dlgText">Load the other person's exported file, or paste the link they shared with you.</p>
+        <button id="cmp-pick-file" type="button" data-i18n="dlgFile">Choose JSON file…</button>
+        <label class="cmp-link"><span data-i18n="dlgLink">Shared link</span>
+          <input id="cmp-link" type="url" placeholder="https://…#s=…" autocomplete="off">
+        </label>
+        <div class="buttons dlg-actions">
+          <button value="cancel" formnovalidate data-i18n="cancel">Cancel</button>
+          <button id="cmp-link-go" value="link" data-i18n="dlgGo">Compare with link</button>
+        </div>
+      </form>
+    </dialog>
+
+    <figure class="chart-wrap">
+      <svg id="chart" role="group" aria-label="Sunburst of relationship facets" data-i18n-aria="chart"></svg>
+    </figure>
+
+    <section id="summary" class="summary" aria-live="polite">
+      <div class="col"><h2><span class="dot yes"></span><span data-i18n="yes">Yes</span> <span id="n-yes" class="count"></span></h2><ul id="list-yes"></ul></div>
+      <div class="col"><h2><span class="dot maybe"></span><span data-i18n="maybe">Maybe</span> <span id="n-maybe" class="count"></span></h2><ul id="list-maybe"></ul></div>
+      <div class="col"><h2><span class="dot no"></span><span data-i18n="no">No</span> <span id="n-no" class="count"></span></h2><ul id="list-no"></ul></div>
+    </section>
+
+    <section id="cmp-summary" class="summary cmp" aria-live="polite" hidden>
+      <div class="col"><h2><span class="dot agree-yes"></span><span data-i18n="agree">Agree</span> <span id="n-agree" class="count"></span></h2><ul id="list-agree"></ul></div>
+      <div class="col"><h2><span class="dot talk"></span><span data-i18n="talk">Talk about</span> <span id="n-talk" class="count"></span></h2><ul id="list-talk"></ul></div>
+      <div class="col"><h2><span class="dot conflict"></span><span data-i18n="conflict">Conflict</span> <span id="n-conflict" class="count"></span></h2><ul id="list-conflict"></ul></div>
+      <div class="col"><h2><span class="dot partial"></span><span data-i18n="onlyOne">Only one answered</span> <span id="n-partial" class="count"></span></h2><ul id="list-partial"></ul></div>
+    </section>
+  </main>
+
+  <footer data-i18n-html="footerHtml">
+    <p>Everything stays in your browser. Nothing is sent to a server.
+      To change the facets, edit <code>data.js</code>.</p>
+    <p>Facets from <a href="https://github.com/duizendnegen/sunburst-smorgasbord">Sunburst Smorgasbord</a>
+      by Pepijn Schoen (<a href="LICENSE">MIT licence</a>), based on the
+      <a href="https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships">Relationship Anarchy Smorgasbord</a>.
+      Inspired by <a href="https://smorgasbord.plusx.black/">smorgasbord.plusx.black</a>.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
