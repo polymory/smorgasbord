@@ -5,7 +5,7 @@ Notes for coding agents working in this repository.
 ## What this is
 
 Relationship Smorgasbord: a static, single-page web app. People mark relationship facets
-as Yes / Maybe / No / open on a clickable sunburst chart. It is published on GitHub Pages
+as Yes / Maybe / No on a clickable sunburst chart. It is published on GitHub Pages
 by `.github/workflows/pages.yml` on every push to `main`.
 
 ## Hard constraints
@@ -25,17 +25,20 @@ by `.github/workflows/pages.yml` on every push to `main`.
 | --- | --- |
 | `index.html` | Page structure; loads `i18n.js`, `data.js`, then `app.js` as classic scripts |
 | `i18n.js` | UI texts on `window.I18N` (`en`, `de`, `es`, `fr`); keys ending in `Html` are inserted as HTML |
-| `app.js` | One IIFE: tree layout, SVG drawing, click cycling, storage, share link, JSON/PNG export |
+| `app.js` | One IIFE: tree layout, SVG drawing, click cycling, storage, share link, Markdown/PNG export, Markdown/JSON import |
 | `data.js` | Facet tree on `window.FACETS` (`label` English, plus `label_de`, `label_es`, `label_fr`) and the centre labels `window.FACETS_ROOT_LABEL` / `FACETS_ROOT_LABEL_DE` / `_ES` / `_FR` |
 | `style.css` | All styling; colours are CSS variables with light and dark themes |
 | `stuff/` | Local sample/private data, never commit it |
 
 ## Conventions
 
-- Facet `id`s in `data.js` are the storage keys for saved states, exported JSON and share links.
+- Facet `id`s in `data.js` are the storage keys for saved states, old JSON exports and share links.
+  Markdown exports list facets by label (`## Area (State)`, nested `- Facet (State)`); import matches them by
+  their label path in any language, so renaming a label can break re-importing older Markdown files.
   Never rename or reuse an existing id; ids must be unique across the whole tree.
-- States are `"yes" | "maybe" | "no"`; "open" is the absence of an entry. Share links encode them
-  as `1 | 2 | 3` (`STATE_CODE`). Keep the JSON export (`app`, `version`, `title`, `states`) and the
+- States are `"yes" | "maybe" | "no"`; "no" is the default and is not stored (a missing entry means No,
+  and loaded "no" entries are dropped). There is no "open" state. Share links encode them
+  as `1 | 2 | 3` (`STATE_CODE`). Keep JSON import (`app`, `version`, `title`, `states`) and the
   `#s=` link format backward compatible: old files and links must keep loading.
 - Colours go through CSS variables in `style.css`; set both the light and the dark values.
   PNG export copies computed styles into attributes, so styling must work via CSS on SVG elements.

@@ -1,14 +1,14 @@
 # Relationship Smorgasbord
 
 A small static web app for describing a relationship facet by facet, shown as a sunburst chart.
-Clicking a facet switches it between **Yes**, **Maybe**, **No** and **open**.
+Clicking a facet switches it between **No**, **Yes** and **Maybe**; every facet starts as No.
 Two profiles can be laid over each other to see where they agree and what is worth talking about.
 
 ![Screenshot: sunburst chart with facets marked Yes, Maybe and No](docs/screenshot.jpg)
 
 - No build step and no dependencies: plain HTML, CSS and JavaScript.
 - Everything stays in the browser (`localStorage`). There is no server, no analytics and no external fonts.
-- Export/import as JSON, save as PNG, and share via a link (the state lives in the `#` part of the URL).
+- Export/import as Markdown, save as PNG, and share via a link (the state lives in the `#` part of the URL).
 - Compare your profile with someone else's exported file or shared link.
 - Light and dark mode follow the system setting.
 - German, English, Spanish and French (switch with **DE / EN / ES / FR** at the top right; the first visit follows the browser language).
@@ -17,7 +17,7 @@ Two profiles can be laid over each other to see where they agree and what is wor
 ## Using it
 
 - **Click a facet** (or focus it with <kbd>Tab</kbd> and press <kbd>Enter</kbd>/<kbd>Space</kbd>) to cycle
-  Yes → Maybe → No → open. Below the chart, the chosen facets are listed by state.
+  No → Yes → Maybe. Below the chart, the facets are listed by state.
 - **DE / EN / ES / FR** switches the language of the page and the facet labels. The choice is remembered.
 - **Relationship name** (optional) appears in the centre of the chart, in exports and in shared links.
 - Your choices are saved automatically in the browser and come back after a reload.
@@ -26,7 +26,7 @@ Two profiles can be laid over each other to see where they agree and what is wor
 | --- | --- |
 | Save image | Downloads the chart as a PNG |
 | Copy link | Copies a link that contains your choices and name |
-| Export / Import | Saves your choices to a JSON file, or loads them back |
+| Export / Import | Saves your choices as a Markdown file (`## Area (Yes)`, nested `- Facet (No)` lines), or loads one back; JSON files from older versions still import |
 | Compare… | Lays another profile over yours (see below) |
 | Reset | Clears all choices and the name, after asking |
 
@@ -35,7 +35,7 @@ change something.
 
 ### Comparing two profiles
 
-**Compare…** loads the other person's exported JSON file or the link they shared. Each facet is then
+**Compare…** loads the other person's exported file (Markdown or older JSON) or the link they shared. Each facet is then
 coloured by how the two answers relate:
 
 | Colour group | Meaning |
@@ -43,7 +43,12 @@ coloured by how the two answers relate:
 | Agree | Both Yes, both Maybe or both No |
 | Talk about | One Maybe, the other Yes or No |
 | Conflict | One Yes, the other No |
-| Only one answered | One of you left it open |
+
+The centre shows how much you agree, counted over all facets; below the chart,
+**Agreement per area** breaks this down per top-level facet. **Side by side** switches from the
+agreement colours to both answers at once: the inner half of each segment is yours, the outer half the
+other person's. Pointing at a facet (or focusing it with the keyboard) highlights it with its parents
+and children and shows both answers in the centre.
 
 Clicks still change your own profile. **Edit the other one** switches clicks to the other profile, for
 example to fill it in together; those changes are kept only until you end the comparison or reload
