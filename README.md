@@ -1,110 +1,19 @@
 # Relationship Smorgasbord
 
+## ➜ [Open the app: polymory.github.io/smorgasbord](https://polymory.github.io/smorgasbord/)
+
 A small static web app for describing a relationship facet by facet, shown as a sunburst chart.
-Clicking a facet switches it between **Yes**, **Maybe**, **No** and **open**.
-Two profiles can be laid over each other to see where they agree and what is worth talking about.
+You choose what belongs in your relationship, like dishes from a buffet, and mark each facet as
+**Yes**, **Maybe** or **No**.
 
-![Screenshot: sunburst chart with facets marked Yes, Maybe and No](docs/screenshot.jpg)
+[![Screenshot: sunburst chart with facets marked Yes, Maybe and No](docs/screenshot.jpg)](https://polymory.github.io/smorgasbord/)
 
-- No build step and no dependencies: plain HTML, CSS and JavaScript.
-- Everything stays in the browser (`localStorage`). There is no server, no analytics and no external fonts.
-- Export/import as JSON, save as PNG, and share via a link (the state lives in the `#` part of the URL).
-- Compare your profile with someone else's exported file or shared link.
-- Light and dark mode follow the system setting.
-- German, English, Spanish and French (switch with **DE / EN / ES / FR** at the top right; the first visit follows the browser language).
-- It also works if you just open `index.html` directly.
+- Compare two profiles to see where they agree and what is worth talking about
+- Share your choices as a link, or save them as a Markdown file or an image
+- Available in German, English, Spanish and French
+- Private: your choices stay in your browser unless you share them yourself
 
-## Using it
-
-- **Click a facet** (or focus it with <kbd>Tab</kbd> and press <kbd>Enter</kbd>/<kbd>Space</kbd>) to cycle
-  Yes → Maybe → No → open. Below the chart, the chosen facets are listed by state.
-- **DE / EN / ES / FR** switches the language of the page and the facet labels. The choice is remembered.
-- **Relationship name** (optional) appears in the centre of the chart, in exports and in shared links.
-- Your choices are saved automatically in the browser and come back after a reload.
-
-| Button | What it does |
-| --- | --- |
-| Save image | Downloads the chart as a PNG |
-| Copy link | Copies a link that contains your choices and name |
-| Export / Import | Saves your choices to a JSON file, or loads them back |
-| Compare… | Lays another profile over yours (see below) |
-| Reset | Clears all choices and the name, after asking |
-
-Opening a shared link shows the state from the link. It replaces your own saved state only once you
-change something.
-
-### Comparing two profiles
-
-**Compare…** loads the other person's exported JSON file or the link they shared. Each facet is then
-coloured by how the two answers relate:
-
-| Colour group | Meaning |
-| --- | --- |
-| Agree | Both Yes, both Maybe or both No |
-| Talk about | One Maybe, the other Yes or No |
-| Conflict | One Yes, the other No |
-| Only one answered | One of you left it open |
-
-Clicks still change your own profile. **Edit the other one** switches clicks to the other profile, for
-example to fill it in together; those changes are kept only until you end the comparison or reload
-(export them first if you want to keep them). **End comparison** returns to the normal view.
-
-### Privacy
-
-Nothing is sent anywhere by the app. A shared link carries your answers inside the URL after `#`,
-which browsers do not send to the server, but anyone who has the link can read them. Share links
-and exported files only with people you want to see them.
-
-## Files
-
-| File | Contents |
-| --- | --- |
-| `index.html` | Page structure |
-| `i18n.js` | All interface texts in German, English, Spanish and French |
-| `style.css` | Styling; colours are CSS variables for light and dark mode |
-| `app.js` | Sunburst drawing, click logic, saving, share links, comparison, export |
-| `data.js` | The facet tree with labels in all four languages. Add, rename or remove facets here |
-| `docs/` | Screenshot for this README |
-| `AGENTS.md` | Notes for coding agents (constraints and conventions) |
-| `LICENSE` | MIT licence (covers the code and the facet list) |
-| `.github/workflows/pages.yml` | Automatic publishing to GitHub Pages |
-
-### Customising the facets
-
-`data.js` holds a nested tree on `window.FACETS`; `window.FACETS_ROOT_LABEL` is the text in the centre.
-Every facet needs a **unique `id`** and a `label` (English); `label_de`, `label_es` and `label_fr` are
-the German, Spanish and French labels (without one, the English label is shown).
-`window.FACETS_ROOT_LABEL_DE` / `_ES` / `_FR` are the translated centre texts.
-Sub-facets go in `children`. Any depth works; the
-default list has three levels below the centre.
-
-The `id`s are the keys under which choices are saved, exported and put into share links. Renaming a
-`label` is safe; renaming or removing an `id` drops that facet from existing saved states, files and links.
-
-### Adding a language
-
-Add a block for the language code to `window.I18N` in `i18n.js` (copy the `en` block and translate it),
-add `label_<code>` to the facets in `data.js`, and add a button with `data-lang="<code>"` to the
-`.lang` group in `index.html` (buttons are sorted alphabetically by language code). Missing texts fall back to English.
-
-## Running locally
-
-Open `index.html` in a browser. Alternatively, serve the folder, for example:
-
-```bash
-python3 -m http.server
-```
-
-and open <http://localhost:8000/>.
-
-## Publishing on GitHub Pages
-
-1. Create a repository on GitHub and push this folder to the `main` branch.
-2. On GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. The workflow runs on every push to `main`. The site is then available at
-   `https://<username>.github.io/<repo-name>/`.
-
-All paths are relative, so the site also works under a sub-path and with a custom domain.
+**[How it works](https://polymory.github.io/smorgasbord/#help)** · **[What is a smorgasbord?](https://polymory.github.io/smorgasbord/#about)** · **[Contributing](CONTRIBUTING.md)**
 
 ## Credits
 
