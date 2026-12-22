@@ -13,13 +13,19 @@ window.I18N = {
       "<li><strong>Choose:</strong> Click a facet to go from No to Yes to Maybe. Everything starts as No. With the keyboard, use Tab and Enter. Your choices are listed below the chart.</li>" +
       "<li><strong>Name:</strong> If you like, give the relationship a name. It appears in the centre of the chart, in exports and in shared links.</li>" +
       "<li><strong>Keep:</strong> Your choices are saved automatically in this browser. “Export” saves them as a file that you can load again with “Import”. “Save image” downloads the chart as a picture.</li>" +
-      "<li><strong>Share:</strong> “Copy link” creates a link that contains your choices and the name. Anyone who has the link can read them.</li>" +
-      "<li><strong>Compare:</strong> With “Compare…” you load another person’s file or link and see where you agree and what you may want to talk about.</li>",
+      "<li><strong>Share:</strong> “Copy link” creates a link that contains your choices and the name. Anyone who has the link can read them. Opening a shared link shows the choices from the link. Your own saved choices are only replaced once you change something.</li>" +
+      "<li><strong>Compare:</strong> With “Compare…” you load another person’s file or link and see where you agree and what you may want to talk about.</li>" +
+      "<li><strong>Colours when comparing:</strong> <span class=\"dot agree-yes\"></span> <span class=\"dot agree-maybe\"></span> <span class=\"dot agree-no\"></span> You gave the same answer. <span class=\"dot talk\"></span> Talk about: one Maybe, the other Yes or No. <span class=\"dot conflict\"></span> Conflict: one Yes, the other No. Point at a facet to see both answers in the centre. “Agreement per area” below the chart shows how much you agree in each area.</li>" +
+      "<li><strong>Two views:</strong> “Side by side” shows both answers at once: the inner half of each segment is yours, the outer half the other person’s. “Agreement” switches back to the comparison colours.</li>" +
+      "<li><strong>Edit while comparing:</strong> Clicks change your own profile. “Edit the other one” switches to the other profile, for example to fill it in together. Those changes are lost when you end the comparison or reload the page, so export them first if you want to keep them.</li>" +
+      "<li><strong>Privacy:</strong> The app sends nothing to a server. A shared link holds your choices in the part after “#”, which browsers do not send to the server. Only share links and exported files with people who may see your choices.</li>",
     aboutTitle: "What is a smorgasbord?",
     aboutHtml:
       "<p>A <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> is a Swedish buffet with many dishes to choose from. The word combines <em>smörgås</em> (open sandwich) and <em>bord</em> (table). Applied to relationships, it means that you choose together what belongs in your relationship, instead of taking a fixed package such as “friendship” or “marriage”.</p>" +
       "<p>The idea comes from <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">relationship anarchy</a>, a term popularised by Andie Nordgren. According to the <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Multiamory podcast</a>, Lyrica Lawrence and Heather Orr of Vancouver Polyamory created the original Relationship Anarchy Smorgasbord in 2016, and Maxx Hill developed it further in 2018 and 2019. It is meant to start conversations and to describe a relationship, not to prescribe one.</p>",
     language: "Language",
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
     actions: "Actions",
     nameLabel: "Relationship name",
     namePlaceholder: "Relationship name (optional)",
@@ -101,13 +107,19 @@ window.I18N = {
       "<li><strong>Auswählen:</strong> Klicke auf eine Facette, um von Nein zu Ja zu Vielleicht zu wechseln. Am Anfang steht alles auf Nein. Mit der Tastatur geht es mit Tab und Enter. Unter dem Diagramm ist deine Auswahl aufgelistet.</li>" +
       "<li><strong>Benennen:</strong> Gib der Beziehung einen Namen, wenn du magst. Er steht in der Mitte des Diagramms, in Exporten und in geteilten Links.</li>" +
       "<li><strong>Behalten:</strong> Deine Auswahl wird automatisch in diesem Browser gespeichert. „Exportieren“ sichert sie als Datei, die du mit „Importieren“ wieder laden kannst. „Bild speichern“ lädt das Diagramm als Bild herunter.</li>" +
-      "<li><strong>Teilen:</strong> „Link kopieren“ erstellt einen Link, der deine Auswahl und den Namen enthält. Wer den Link hat, kann beides lesen.</li>" +
-      "<li><strong>Vergleichen:</strong> Mit „Vergleichen…“ lädst du die Datei oder den Link einer anderen Person und siehst, wo ihr euch einig seid und worüber ihr vielleicht sprechen wollt.</li>",
+      "<li><strong>Teilen:</strong> „Link kopieren“ erstellt einen Link, der deine Auswahl und den Namen enthält. Wer den Link hat, kann beides lesen. Wenn du einen geteilten Link öffnest, siehst du die Auswahl aus dem Link. Deine eigene gespeicherte Auswahl wird erst ersetzt, wenn du etwas änderst.</li>" +
+      "<li><strong>Vergleichen:</strong> Mit „Vergleichen…“ lädst du die Datei oder den Link einer anderen Person und siehst, wo ihr euch einig seid und worüber ihr vielleicht sprechen wollt.</li>" +
+      "<li><strong>Farben beim Vergleichen:</strong> <span class=\"dot agree-yes\"></span> <span class=\"dot agree-maybe\"></span> <span class=\"dot agree-no\"></span> Ihr habt gleich geantwortet. <span class=\"dot talk\"></span> Besprechen: einmal Vielleicht, einmal Ja oder Nein. <span class=\"dot conflict\"></span> Konflikt: einmal Ja, einmal Nein. Zeige auf eine Facette, um beide Antworten in der Mitte zu sehen. „Übereinstimmung je Bereich“ unter dem Diagramm zeigt, wie einig ihr euch in jedem Bereich seid.</li>" +
+      "<li><strong>Zwei Ansichten:</strong> „Nebeneinander“ zeigt beide Antworten gleichzeitig: Die innere Hälfte jedes Segments gehört dir, die äußere der anderen Person. „Übereinstimmung“ wechselt zurück zu den Vergleichsfarben.</li>" +
+      "<li><strong>Beim Vergleichen bearbeiten:</strong> Klicks ändern dein eigenes Profil. „Das andere bearbeiten“ wechselt zum anderen Profil, zum Beispiel um es gemeinsam auszufüllen. Diese Änderungen gehen verloren, wenn du den Vergleich beendest oder die Seite neu lädst. Exportiere sie vorher, wenn du sie behalten willst.</li>" +
+      "<li><strong>Datenschutz:</strong> Die App schickt nichts an einen Server. In einem geteilten Link steht deine Auswahl im Teil nach dem „#“, den Browser nicht an den Server senden. Teile Links und exportierte Dateien nur mit Menschen, die deine Auswahl sehen dürfen.</li>",
     aboutTitle: "Was ist ein Smorgasbord?",
     aboutHtml:
       "<p>Ein <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> ist ein schwedisches Buffet mit vielen Speisen zur Auswahl. Das Wort setzt sich aus <em>smörgås</em> (belegtes Brot) und <em>bord</em> (Tisch) zusammen. Auf Beziehungen übertragen heißt das: Ihr wählt gemeinsam aus, was zu eurer Beziehung gehört, statt ein festes Paket wie „Freundschaft“ oder „Ehe“ zu übernehmen.</p>" +
       "<p>Die Idee kommt aus der <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">Beziehungsanarchie</a>, einem Begriff, den Andie Nordgren bekannt gemacht hat. Laut dem <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Multiamory-Podcast</a> haben Lyrica Lawrence und Heather Orr von Vancouver Polyamory 2016 das ursprüngliche Relationship Anarchy Smorgasbord entwickelt, Maxx Hill hat es 2018 und 2019 weiterentwickelt. Es soll Gespräche anstoßen und eine Beziehung beschreiben, nicht vorschreiben.</p>",
     language: "Sprache",
+    toDark: "Zum dunklen Design wechseln",
+    toLight: "Zum hellen Design wechseln",
     actions: "Aktionen",
     nameLabel: "Name der Beziehung",
     namePlaceholder: "Name der Beziehung (optional)",
@@ -186,13 +198,19 @@ window.I18N = {
       "<li><strong>Elegir:</strong> Haz clic en una faceta para pasar de No a Sí y a Quizás. Al principio todo está en No. Con el teclado, usa Tab y Enter. Debajo del gráfico aparece la lista de tus elecciones.</li>" +
       "<li><strong>Nombrar:</strong> Si quieres, ponle un nombre a la relación. Aparece en el centro del gráfico, en las exportaciones y en los enlaces compartidos.</li>" +
       "<li><strong>Conservar:</strong> Tus elecciones se guardan automáticamente en este navegador. «Exportar» las guarda en un archivo que puedes volver a cargar con «Importar». «Guardar imagen» descarga el gráfico como imagen.</li>" +
-      "<li><strong>Compartir:</strong> «Copiar enlace» crea un enlace que contiene tus elecciones y el nombre. Cualquiera que tenga el enlace puede leerlos.</li>" +
-      "<li><strong>Comparar:</strong> Con «Comparar…» cargas el archivo o el enlace de otra persona y ves en qué coincidís y de qué quizás queráis hablar.</li>",
+      "<li><strong>Compartir:</strong> «Copiar enlace» crea un enlace que contiene tus elecciones y el nombre. Cualquiera que tenga el enlace puede leerlos. Al abrir un enlace compartido ves las elecciones del enlace. Las tuyas guardadas solo se reemplazan cuando cambias algo.</li>" +
+      "<li><strong>Comparar:</strong> Con «Comparar…» cargas el archivo o el enlace de otra persona y ves en qué coincidís y de qué quizás queráis hablar.</li>" +
+      "<li><strong>Colores al comparar:</strong> <span class=\"dot agree-yes\"></span> <span class=\"dot agree-maybe\"></span> <span class=\"dot agree-no\"></span> Habéis respondido lo mismo. <span class=\"dot talk\"></span> Para hablar: una respuesta es Quizás y la otra Sí o No. <span class=\"dot conflict\"></span> Conflicto: una respuesta es Sí y la otra No. Señala una faceta para ver ambas respuestas en el centro. «Coincidencia por área», debajo del gráfico, muestra cuánto coincidís en cada área.</li>" +
+      "<li><strong>Dos vistas:</strong> «Lado a lado» muestra ambas respuestas a la vez: la mitad interior de cada segmento es la tuya y la exterior, la de la otra persona. «Coincidencia» vuelve a los colores de comparación.</li>" +
+      "<li><strong>Editar al comparar:</strong> Los clics cambian tu propio perfil. «Editar el otro» pasa al otro perfil, por ejemplo para rellenarlo en común. Esos cambios se pierden al terminar la comparación o recargar la página; expórtalos antes si quieres conservarlos.</li>" +
+      "<li><strong>Privacidad:</strong> La aplicación no envía nada a ningún servidor. Un enlace compartido lleva tus elecciones en la parte que sigue a «#», que los navegadores no envían al servidor. Comparte enlaces y archivos exportados solo con personas que puedan ver tus elecciones.</li>",
     aboutTitle: "¿Qué es un smorgasbord?",
     aboutHtml:
       "<p>Un <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> es un bufé sueco con muchos platos para elegir. La palabra une <em>smörgås</em> (pan con algo encima) y <em>bord</em> (mesa). Aplicado a las relaciones, significa que elegís en común qué forma parte de vuestra relación, en lugar de aceptar un paquete fijo como «amistad» o «matrimonio».</p>" +
       "<p>La idea viene de la <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">anarquía relacional</a>, un término que popularizó Andie Nordgren. Según el <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">pódcast Multiamory</a>, Lyrica Lawrence y Heather Orr, de Vancouver Polyamory, crearon el Relationship Anarchy Smorgasbord original en 2016, y Maxx Hill lo siguió desarrollando en 2018 y 2019. Sirve para iniciar conversaciones y describir una relación, no para imponer cómo debe ser.</p>",
     language: "Idioma",
+    toDark: "Cambiar al modo oscuro",
+    toLight: "Cambiar al modo claro",
     actions: "Acciones",
     nameLabel: "Nombre de la relación",
     namePlaceholder: "Nombre de la relación (opcional)",
@@ -265,13 +283,19 @@ window.I18N = {
       "<li><strong>Choisir&nbsp;:</strong> Clique sur une facette pour passer de Non à Oui, puis à Peut-être. Au départ, tout est sur Non. Au clavier, utilise Tab et Entrée. Tes choix sont listés sous le diagramme.</li>" +
       "<li><strong>Nommer&nbsp;:</strong> Si tu veux, donne un nom à la relation. Il apparaît au centre du diagramme, dans les exports et dans les liens partagés.</li>" +
       "<li><strong>Conserver&nbsp;:</strong> Tes choix sont enregistrés automatiquement dans ce navigateur. «&nbsp;Exporter&nbsp;» les enregistre dans un fichier que tu peux recharger avec «&nbsp;Importer&nbsp;». «&nbsp;Enregistrer l’image&nbsp;» télécharge le diagramme sous forme d’image.</li>" +
-      "<li><strong>Partager&nbsp;:</strong> «&nbsp;Copier le lien&nbsp;» crée un lien qui contient tes choix et le nom. Toute personne qui a le lien peut les lire.</li>" +
-      "<li><strong>Comparer&nbsp;:</strong> Avec «&nbsp;Comparer…&nbsp;», tu charges le fichier ou le lien d’une autre personne et tu vois où vous êtes d’accord et ce dont vous voudrez peut-être discuter.</li>",
+      "<li><strong>Partager&nbsp;:</strong> «&nbsp;Copier le lien&nbsp;» crée un lien qui contient tes choix et le nom. Toute personne qui a le lien peut les lire. Si tu ouvres un lien partagé, tu vois les choix contenus dans le lien. Tes propres choix enregistrés ne sont remplacés que lorsque tu modifies quelque chose.</li>" +
+      "<li><strong>Comparer&nbsp;:</strong> Avec «&nbsp;Comparer…&nbsp;», tu charges le fichier ou le lien d’une autre personne et tu vois où vous êtes d’accord et ce dont vous voudrez peut-être discuter.</li>" +
+      "<li><strong>Couleurs de la comparaison&nbsp;:</strong> <span class=\"dot agree-yes\"></span> <span class=\"dot agree-maybe\"></span> <span class=\"dot agree-no\"></span> Vous avez donné la même réponse. <span class=\"dot talk\"></span> À discuter&nbsp;: une réponse est Peut-être, l’autre Oui ou Non. <span class=\"dot conflict\"></span> Conflit&nbsp;: une réponse est Oui, l’autre Non. Pointe une facette pour voir les deux réponses au centre. «&nbsp;Accord par domaine&nbsp;», sous le diagramme, montre à quel point vous êtes d’accord dans chaque domaine.</li>" +
+      "<li><strong>Deux vues&nbsp;:</strong> «&nbsp;Côte à côte&nbsp;» montre les deux réponses à la fois&nbsp;: la moitié intérieure de chaque segment est la tienne, la moitié extérieure celle de l’autre personne. «&nbsp;Accord&nbsp;» revient aux couleurs de comparaison.</li>" +
+      "<li><strong>Modifier pendant la comparaison&nbsp;:</strong> Les clics modifient ton propre profil. «&nbsp;Modifier l’autre&nbsp;» passe à l’autre profil, par exemple pour le remplir ensemble. Ces modifications sont perdues quand tu termines la comparaison ou recharges la page&nbsp;; exporte-les avant si tu veux les garder.</li>" +
+      "<li><strong>Confidentialité&nbsp;:</strong> L’application n’envoie rien à un serveur. Un lien partagé contient tes choix dans la partie après «&nbsp;#&nbsp;», que les navigateurs n’envoient pas au serveur. Ne partage les liens et les fichiers exportés qu’avec des personnes qui peuvent voir tes choix.</li>",
     aboutTitle: "Qu’est-ce qu’un smorgasbord ?",
     aboutHtml:
       "<p>Un <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> est un buffet suédois avec de nombreux plats au choix. Le mot réunit <em>smörgås</em> (tartine garnie) et <em>bord</em> (table). Appliqué aux relations, cela veut dire que vous choisissez ensemble ce qui fait partie de votre relation, au lieu de reprendre une formule toute faite comme «&nbsp;amitié&nbsp;» ou «&nbsp;mariage&nbsp;».</p>" +
       "<p>L’idée vient de l’<a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">anarchie relationnelle</a>, un terme popularisé par Andie Nordgren. Selon le <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">podcast Multiamory</a>, Lyrica Lawrence et Heather Orr, de Vancouver Polyamory, ont créé le Relationship Anarchy Smorgasbord d’origine en 2016, et Maxx Hill l’a fait évoluer en 2018 et 2019. Il sert à ouvrir la discussion et à décrire une relation, pas à la prescrire.</p>",
     language: "Langue",
+    toDark: "Passer au mode sombre",
+    toLight: "Passer au mode clair",
     actions: "Actions",
     nameLabel: "Nom de la relation",
     namePlaceholder: "Nom de la relation (facultatif)",

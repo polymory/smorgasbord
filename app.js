@@ -6,6 +6,7 @@
   // Every facet is Yes, Maybe or No. "no" is the default and is not stored (absence = No).
   const STATES = ["no", "yes", "maybe"];
   const LANG_KEY = "relationship-smorgasbord.lang";
+  const THEME_KEY = "relationship-smorgasbord.theme"; // also read in the <head> of index.html
   const STATE_CODE = { yes: 1, maybe: 2, no: 3 };
   const CODE_STATE = { 1: "yes", 2: "maybe", 3: "no" };
 
@@ -62,6 +63,7 @@
     for (const e of document.querySelectorAll("[data-i18n-aria]")) e.setAttribute("aria-label", t(e.dataset.i18nAria));
     for (const e of document.querySelectorAll("[data-i18n-placeholder]")) e.placeholder = t(e.dataset.i18nPlaceholder);
     for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    updateThemeButton();
   }
   function setLang(l) {
     if (!I18N[l] || l === lang) return;
@@ -70,6 +72,29 @@
     applyStatic();
     draw();
     paint();
+  }
+
+  // ---------- Theme ----------
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const systemTheme = () => (systemDark.matches ? "dark" : "light");
+  const currentTheme = () => document.documentElement.dataset.theme || systemTheme();
+  function updateThemeButton() {
+    const btn = document.getElementById("btn-theme");
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    btn.dataset.next = next;
+    btn.title = t(next === "dark" ? "toDark" : "toLight");
+    btn.setAttribute("aria-label", btn.title);
+  }
+  /** Switches light/dark. Choosing the system's own theme clears the choice, so the page follows the system again. */
+  function toggleTheme() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    const own = next !== systemTheme();
+    if (own) document.documentElement.dataset.theme = next;
+    else delete document.documentElement.dataset.theme;
+    try {
+      if (own) localStorage.setItem(THEME_KEY, next); else localStorage.removeItem(THEME_KEY);
+    } catch (e) { /* private mode etc. */ }
+    updateThemeButton();
   }
   const byId = new Map();
 
@@ -723,6 +748,8 @@
   });
   document.getElementById("btn-compare-close").addEventListener("click", endCompare);
   for (const b of document.querySelectorAll(".lang button")) b.addEventListener("click", () => setLang(b.dataset.lang));
+  document.getElementById("btn-theme").addEventListener("click", toggleTheme);
+  systemDark.addEventListener("change", updateThemeButton);
   document.getElementById("btn-reset").addEventListener("click", () => {
     if (!states.size && !title) return;
     if (confirm(t("confirmReset"))) { apply(null); save(); toast(t("resetDone")); }
@@ -735,4 +762,13 @@
   apply(fromHash || load());
   // A shared state only overwrites your own once you edit it.
   if (fromHash) toast(t("sharedLoaded"));
+  /** #help and #about open and show the matching help section. */
+  function openHelp() {
+    if (!/^#(help|about)$/.test(location.hash)) return;
+    const box = document.getElementById(location.hash.slice(1));
+    box.open = true;
+    box.scrollIntoView();
+  }
+  openHelp();
+  window.addEventListener("hashchange", openHelp);
 })();

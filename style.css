@@ -232,9 +232,13 @@ dialog p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
 
 /* ---------- Language switch ---------- */
 .top { position: relative; }
-.lang { position: absolute; top: 12px; right: 16px; display: flex; gap: 2px; }
+.settings { position: absolute; top: 12px; right: 16px; display: flex; gap: 10px; }
+.lang { display: flex; gap: 2px; }
+.theme { display: flex; align-items: center; padding: 3px 8px; color: var(--muted); }
+.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme:not([data-next="dark"]) .moon, .theme:not([data-next="light"]) .sun { display: none; }
 .lang button { padding: 3px 8px; font-size: .8rem; color: var(--muted); }
 .lang button[aria-pressed="true"] { color: var(--text); border-color: var(--text); font-weight: 600; }
 @media (max-width: 600px) {
-  .lang { position: static; justify-content: flex-end; margin: -20px 0 10px; }
+  .settings { position: static; justify-content: flex-end; margin: -20px 0 10px; }
 }
