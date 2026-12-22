@@ -547,9 +547,13 @@
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
   }
+  /** YYYY-MM-DD_smorgasbord_name.ext, with the local date; the name part is left out when there is none. */
   function fileName(ext) {
-    const base = (title.trim() || "smorgasbord").toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
-    return `${base || "smorgasbord"}.${ext}`;
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const name = title.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+    return `${[date, "smorgasbord", name].filter(Boolean).join("_")}.${ext}`;
   }
   function download(blob, name) {
     const a = document.createElement("a");
@@ -563,6 +567,8 @@
 
   // ---------- Markdown export / import ----------
   // Format: "# Title", top-level facets as "## Label (State)", deeper ones as nested "- Label (State)".
+  // The closing note about the website is plain text, which the import ignores.
+  const SITE_URL = "https://polymory.github.io/smorgasbord/";
   function exportMarkdown() {
     const lines = [`# ${title.trim() || rootLabel()}`];
     for (const n of nodes) {
@@ -570,6 +576,7 @@
       if (n.depth === 1) lines.push("", "## " + line);
       else lines.push("  ".repeat(n.depth - 2) + "- " + line);
     }
+    lines.push("", "---", "", t("exportNote", { url: `<${SITE_URL}>` }));
     download(new Blob([lines.join("\n") + "\n"], { type: "text/markdown;charset=utf-8" }), fileName("md"));
   }
 
