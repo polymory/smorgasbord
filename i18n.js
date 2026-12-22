@@ -5,7 +5,7 @@ window.I18N = {
     pageTitle: "Relationship Smorgasbord",
     description: "Describe your relationships facet by facet, as a sunburst chart.",
     heading: "Relationship Smorgasbord",
-    leadHtml: 'Which ingredients belong in this relationship? Click a facet to switch between ' +
+    leadHtml: 'Which ingredients belong in this relationship? Mark what it already includes, or what you would like or can imagine. Click a facet to switch between ' +
       '<span class="chip no">No</span>, <span class="chip yes">Yes</span> and ' +
       '<span style="white-space:nowrap"><span class="chip maybe">Maybe</span>.</span>',
     helpTitle: "How it works",
@@ -100,7 +100,7 @@ window.I18N = {
     pageTitle: "Beziehungs-Smorgasbord",
     description: "Beschreibe deine Beziehungen Facette für Facette, als Sunburst-Diagramm.",
     heading: "Beziehungs-Smorgasbord",
-    leadHtml: 'Welche Zutaten gehören in diese Beziehung? Klicke auf eine Facette, um zwischen ' +
+    leadHtml: 'Welche Zutaten gehören in diese Beziehung? Gib an, was sie bereits enthält oder was du dir wünschst oder vorstellen kannst. Klicke auf eine Facette, um zwischen ' +
       '<span class="chip no">Nein</span>, <span class="chip yes">Ja</span> und ' +
       '<span class="chip maybe">Vielleicht</span> zu wechseln.',
     helpTitle: "So funktioniert’s",
@@ -194,7 +194,7 @@ window.I18N = {
     pageTitle: "Smorgasbord de relaciones",
     description: "Describe tus relaciones faceta a faceta, en un gráfico sunburst.",
     heading: "Smorgasbord de relaciones",
-    leadHtml: "¿Qué ingredientes forman parte de esta relación? Haz clic en una faceta para cambiar entre <span class=\"chip no\">No</span>, <span class=\"chip yes\">Sí</span> y <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Quizás</span>.</span>",
+    leadHtml: "¿Qué ingredientes forman parte de esta relación? Marca lo que ya incluye o lo que deseas o puedes imaginar. Haz clic en una faceta para cambiar entre <span class=\"chip no\">No</span>, <span class=\"chip yes\">Sí</span> y <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Quizás</span>.</span>",
     helpTitle: "Cómo funciona",
     helpHtml:
       "<li><strong>Elegir:</strong> Haz clic en una faceta para pasar de No a Sí y a Quizás. Al principio todo está en No. Con el teclado, usa Tab y Enter. Debajo del gráfico aparece la lista de tus elecciones.</li>" +
@@ -280,7 +280,7 @@ window.I18N = {
     pageTitle: "Smorgasbord relationnel",
     description: "Décris tes relations facette par facette, sous forme de diagramme sunburst.",
     heading: "Smorgasbord relationnel",
-    leadHtml: "Quels ingrédients font partie de cette relation&nbsp;? Clique sur une facette pour passer entre <span class=\"chip no\">Non</span>, <span class=\"chip yes\">Oui</span> et <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Peut-être</span>.</span>",
+    leadHtml: "Quels ingrédients font partie de cette relation&nbsp;? Indique ce qu’elle contient déjà, ou ce que tu souhaites ou peux imaginer. Clique sur une facette pour passer entre <span class=\"chip no\">Non</span>, <span class=\"chip yes\">Oui</span> et <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Peut-être</span>.</span>",
     helpTitle: "Comment ça marche",
     helpHtml:
       "<li><strong>Choisir&nbsp;:</strong> Clique sur une facette pour passer de Non à Oui, puis à Peut-être. Au départ, tout est sur Non. Au clavier, utilise Tab et Entrée. Tes choix sont listés sous le diagramme.</li>" +
