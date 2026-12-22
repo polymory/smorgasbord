@@ -8,6 +8,17 @@ window.I18N = {
     leadHtml: 'Which ingredients belong in this relationship? Click a facet to switch between ' +
       '<span class="chip no">No</span>, <span class="chip yes">Yes</span> and ' +
       '<span style="white-space:nowrap"><span class="chip maybe">Maybe</span>.</span>',
+    helpTitle: "How it works",
+    helpHtml:
+      "<li><strong>Choose:</strong> Click a facet to go from No to Yes to Maybe. Everything starts as No. With the keyboard, use Tab and Enter. Your choices are listed below the chart.</li>" +
+      "<li><strong>Name:</strong> If you like, give the relationship a name. It appears in the centre of the chart, in exports and in shared links.</li>" +
+      "<li><strong>Keep:</strong> Your choices are saved automatically in this browser. “Export” saves them as a file that you can load again with “Import”. “Save image” downloads the chart as a picture.</li>" +
+      "<li><strong>Share:</strong> “Copy link” creates a link that contains your choices and the name. Anyone who has the link can read them.</li>" +
+      "<li><strong>Compare:</strong> With “Compare…” you load another person’s file or link and see where you agree and what you may want to talk about.</li>",
+    aboutTitle: "What is a smorgasbord?",
+    aboutHtml:
+      "<p>A <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> is a Swedish buffet with many dishes to choose from. The word combines <em>smörgås</em> (open sandwich) and <em>bord</em> (table). Applied to relationships, it means that you choose together what belongs in your relationship, instead of taking a fixed package such as “friendship” or “marriage”.</p>" +
+      "<p>The idea comes from <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">relationship anarchy</a>, a term popularised by Andie Nordgren. According to the <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Multiamory podcast</a>, Lyrica Lawrence and Heather Orr of Vancouver Polyamory created the original Relationship Anarchy Smorgasbord in 2016, and Maxx Hill developed it further in 2018 and 2019. It is meant to start conversations and to describe a relationship, not to prescribe one.</p>",
     language: "Language",
     actions: "Actions",
     nameLabel: "Relationship name",
@@ -43,7 +54,7 @@ window.I18N = {
     talk: "Talk about",
     conflict: "Conflict",
     footerHtml: '<p>Everything stays in your browser. Nothing is sent to a server. ' +
-      'To change the facets, edit <code>data.js</code>.</p>' +
+      '<a href="https://github.com/polymory/smorgasbord">Source code on GitHub</a>.</p>' +
       '<p>Facets from <a href="https://github.com/duizendnegen/sunburst-smorgasbord">Sunburst Smorgasbord</a> ' +
       'by Pepijn Schoen (<a href="LICENSE">MIT licence</a>), based on the ' +
       '<a href="https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships">Relationship Anarchy Smorgasbord</a>. ' +
@@ -85,6 +96,17 @@ window.I18N = {
     leadHtml: 'Welche Zutaten gehören in diese Beziehung? Klicke auf eine Facette, um zwischen ' +
       '<span class="chip no">Nein</span>, <span class="chip yes">Ja</span> und ' +
       '<span class="chip maybe">Vielleicht</span> zu wechseln.',
+    helpTitle: "So funktioniert’s",
+    helpHtml:
+      "<li><strong>Auswählen:</strong> Klicke auf eine Facette, um von Nein zu Ja zu Vielleicht zu wechseln. Am Anfang steht alles auf Nein. Mit der Tastatur geht es mit Tab und Enter. Unter dem Diagramm ist deine Auswahl aufgelistet.</li>" +
+      "<li><strong>Benennen:</strong> Gib der Beziehung einen Namen, wenn du magst. Er steht in der Mitte des Diagramms, in Exporten und in geteilten Links.</li>" +
+      "<li><strong>Behalten:</strong> Deine Auswahl wird automatisch in diesem Browser gespeichert. „Exportieren“ sichert sie als Datei, die du mit „Importieren“ wieder laden kannst. „Bild speichern“ lädt das Diagramm als Bild herunter.</li>" +
+      "<li><strong>Teilen:</strong> „Link kopieren“ erstellt einen Link, der deine Auswahl und den Namen enthält. Wer den Link hat, kann beides lesen.</li>" +
+      "<li><strong>Vergleichen:</strong> Mit „Vergleichen…“ lädst du die Datei oder den Link einer anderen Person und siehst, wo ihr euch einig seid und worüber ihr vielleicht sprechen wollt.</li>",
+    aboutTitle: "Was ist ein Smorgasbord?",
+    aboutHtml:
+      "<p>Ein <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> ist ein schwedisches Buffet mit vielen Speisen zur Auswahl. Das Wort setzt sich aus <em>smörgås</em> (belegtes Brot) und <em>bord</em> (Tisch) zusammen. Auf Beziehungen übertragen heißt das: Ihr wählt gemeinsam aus, was zu eurer Beziehung gehört, statt ein festes Paket wie „Freundschaft“ oder „Ehe“ zu übernehmen.</p>" +
+      "<p>Die Idee kommt aus der <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">Beziehungsanarchie</a>, einem Begriff, den Andie Nordgren bekannt gemacht hat. Laut dem <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Multiamory-Podcast</a> haben Lyrica Lawrence und Heather Orr von Vancouver Polyamory 2016 das ursprüngliche Relationship Anarchy Smorgasbord entwickelt, Maxx Hill hat es 2018 und 2019 weiterentwickelt. Es soll Gespräche anstoßen und eine Beziehung beschreiben, nicht vorschreiben.</p>",
     language: "Sprache",
     actions: "Aktionen",
     nameLabel: "Name der Beziehung",
@@ -120,7 +142,7 @@ window.I18N = {
     talk: "Besprechen",
     conflict: "Konflikt",
     footerHtml: '<p>Alles bleibt in deinem Browser. Nichts wird an einen Server geschickt. ' +
-      'Um die Facetten zu ändern, bearbeite <code>data.js</code>.</p>' +
+      '<a href="https://github.com/polymory/smorgasbord">Quellcode auf GitHub</a>.</p>' +
       '<p>Facetten aus <a href="https://github.com/duizendnegen/sunburst-smorgasbord">Sunburst Smorgasbord</a> ' +
       'von Pepijn Schoen (<a href="LICENSE">MIT-Lizenz</a>), nach dem ' +
       '<a href="https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships">Relationship Anarchy Smorgasbord</a>. ' +
@@ -159,6 +181,17 @@ window.I18N = {
     description: "Describe tus relaciones faceta a faceta, en un gráfico sunburst.",
     heading: "Smorgasbord de relaciones",
     leadHtml: "¿Qué ingredientes forman parte de esta relación? Haz clic en una faceta para cambiar entre <span class=\"chip no\">No</span>, <span class=\"chip yes\">Sí</span> y <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Quizás</span>.</span>",
+    helpTitle: "Cómo funciona",
+    helpHtml:
+      "<li><strong>Elegir:</strong> Haz clic en una faceta para pasar de No a Sí y a Quizás. Al principio todo está en No. Con el teclado, usa Tab y Enter. Debajo del gráfico aparece la lista de tus elecciones.</li>" +
+      "<li><strong>Nombrar:</strong> Si quieres, ponle un nombre a la relación. Aparece en el centro del gráfico, en las exportaciones y en los enlaces compartidos.</li>" +
+      "<li><strong>Conservar:</strong> Tus elecciones se guardan automáticamente en este navegador. «Exportar» las guarda en un archivo que puedes volver a cargar con «Importar». «Guardar imagen» descarga el gráfico como imagen.</li>" +
+      "<li><strong>Compartir:</strong> «Copiar enlace» crea un enlace que contiene tus elecciones y el nombre. Cualquiera que tenga el enlace puede leerlos.</li>" +
+      "<li><strong>Comparar:</strong> Con «Comparar…» cargas el archivo o el enlace de otra persona y ves en qué coincidís y de qué quizás queráis hablar.</li>",
+    aboutTitle: "¿Qué es un smorgasbord?",
+    aboutHtml:
+      "<p>Un <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> es un bufé sueco con muchos platos para elegir. La palabra une <em>smörgås</em> (pan con algo encima) y <em>bord</em> (mesa). Aplicado a las relaciones, significa que elegís en común qué forma parte de vuestra relación, en lugar de aceptar un paquete fijo como «amistad» o «matrimonio».</p>" +
+      "<p>La idea viene de la <a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">anarquía relacional</a>, un término que popularizó Andie Nordgren. Según el <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">pódcast Multiamory</a>, Lyrica Lawrence y Heather Orr, de Vancouver Polyamory, crearon el Relationship Anarchy Smorgasbord original en 2016, y Maxx Hill lo siguió desarrollando en 2018 y 2019. Sirve para iniciar conversaciones y describir una relación, no para imponer cómo debe ser.</p>",
     language: "Idioma",
     actions: "Acciones",
     nameLabel: "Nombre de la relación",
@@ -192,7 +225,7 @@ window.I18N = {
     agree: "De acuerdo",
     talk: "Para hablar",
     conflict: "Conflicto",
-    footerHtml: "<p>Todo se queda en tu navegador. No se envía nada a ningún servidor. Para cambiar las facetas, edita <code>data.js</code>.</p><p>Facetas de <a href=\"https://github.com/duizendnegen/sunburst-smorgasbord\">Sunburst Smorgasbord</a> de Pepijn Schoen (<a href=\"LICENSE\">licencia MIT</a>), basado en el <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Relationship Anarchy Smorgasbord</a>. Inspirado en <a href=\"https://smorgasbord.plusx.black/\">smorgasbord.plusx.black</a>.</p>",
+    footerHtml: "<p>Todo se queda en tu navegador. No se envía nada a ningún servidor. <a href=\"https://github.com/polymory/smorgasbord\">Código fuente en GitHub</a>.</p><p>Facetas de <a href=\"https://github.com/duizendnegen/sunburst-smorgasbord\">Sunburst Smorgasbord</a> de Pepijn Schoen (<a href=\"LICENSE\">licencia MIT</a>), basado en el <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Relationship Anarchy Smorgasbord</a>. Inspirado en <a href=\"https://smorgasbord.plusx.black/\">smorgasbord.plusx.black</a>.</p>",
     rootFallback: "Relación",
     you: "Tú",
     otherProfile: "Otro perfil",
@@ -227,6 +260,17 @@ window.I18N = {
     description: "Décris tes relations facette par facette, sous forme de diagramme sunburst.",
     heading: "Smorgasbord relationnel",
     leadHtml: "Quels ingrédients font partie de cette relation&nbsp;? Clique sur une facette pour passer entre <span class=\"chip no\">Non</span>, <span class=\"chip yes\">Oui</span> et <span style=\"white-space:nowrap\"><span class=\"chip maybe\">Peut-être</span>.</span>",
+    helpTitle: "Comment ça marche",
+    helpHtml:
+      "<li><strong>Choisir&nbsp;:</strong> Clique sur une facette pour passer de Non à Oui, puis à Peut-être. Au départ, tout est sur Non. Au clavier, utilise Tab et Entrée. Tes choix sont listés sous le diagramme.</li>" +
+      "<li><strong>Nommer&nbsp;:</strong> Si tu veux, donne un nom à la relation. Il apparaît au centre du diagramme, dans les exports et dans les liens partagés.</li>" +
+      "<li><strong>Conserver&nbsp;:</strong> Tes choix sont enregistrés automatiquement dans ce navigateur. «&nbsp;Exporter&nbsp;» les enregistre dans un fichier que tu peux recharger avec «&nbsp;Importer&nbsp;». «&nbsp;Enregistrer l’image&nbsp;» télécharge le diagramme sous forme d’image.</li>" +
+      "<li><strong>Partager&nbsp;:</strong> «&nbsp;Copier le lien&nbsp;» crée un lien qui contient tes choix et le nom. Toute personne qui a le lien peut les lire.</li>" +
+      "<li><strong>Comparer&nbsp;:</strong> Avec «&nbsp;Comparer…&nbsp;», tu charges le fichier ou le lien d’une autre personne et tu vois où vous êtes d’accord et ce dont vous voudrez peut-être discuter.</li>",
+    aboutTitle: "Qu’est-ce qu’un smorgasbord ?",
+    aboutHtml:
+      "<p>Un <a href=\"https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord\">smörgåsbord</a> est un buffet suédois avec de nombreux plats au choix. Le mot réunit <em>smörgås</em> (tartine garnie) et <em>bord</em> (table). Appliqué aux relations, cela veut dire que vous choisissez ensemble ce qui fait partie de votre relation, au lieu de reprendre une formule toute faite comme «&nbsp;amitié&nbsp;» ou «&nbsp;mariage&nbsp;».</p>" +
+      "<p>L’idée vient de l’<a href=\"https://en.wikipedia.org/wiki/Relationship_anarchy\">anarchie relationnelle</a>, un terme popularisé par Andie Nordgren. Selon le <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">podcast Multiamory</a>, Lyrica Lawrence et Heather Orr, de Vancouver Polyamory, ont créé le Relationship Anarchy Smorgasbord d’origine en 2016, et Maxx Hill l’a fait évoluer en 2018 et 2019. Il sert à ouvrir la discussion et à décrire une relation, pas à la prescrire.</p>",
     language: "Langue",
     actions: "Actions",
     nameLabel: "Nom de la relation",
@@ -260,7 +304,7 @@ window.I18N = {
     agree: "D’accord",
     talk: "À discuter",
     conflict: "Conflit",
-    footerHtml: "<p>Tout reste dans ton navigateur. Rien n’est envoyé à un serveur. Pour modifier les facettes, édite <code>data.js</code>.</p><p>Facettes issues de <a href=\"https://github.com/duizendnegen/sunburst-smorgasbord\">Sunburst Smorgasbord</a> par Pepijn Schoen (<a href=\"LICENSE\">licence MIT</a>), d’après le <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Relationship Anarchy Smorgasbord</a>. Inspiré de <a href=\"https://smorgasbord.plusx.black/\">smorgasbord.plusx.black</a>.</p>",
+    footerHtml: "<p>Tout reste dans ton navigateur. Rien n’est envoyé à un serveur. <a href=\"https://github.com/polymory/smorgasbord\">Code source sur GitHub</a>.</p><p>Facettes issues de <a href=\"https://github.com/duizendnegen/sunburst-smorgasbord\">Sunburst Smorgasbord</a> par Pepijn Schoen (<a href=\"LICENSE\">licence MIT</a>), d’après le <a href=\"https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships\">Relationship Anarchy Smorgasbord</a>. Inspiré de <a href=\"https://smorgasbord.plusx.black/\">smorgasbord.plusx.black</a>.</p>",
     rootFallback: "Relation",
     you: "Toi",
     otherProfile: "Autre profil",

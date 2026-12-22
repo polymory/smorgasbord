@@ -1,26 +1,36 @@
 # Relationship Smorgasbord
 
+## ➜ [Open the app: polymory.github.io/smorgasbord](https://polymory.github.io/smorgasbord/)
+
 A small static web app for describing a relationship facet by facet, shown as a sunburst chart.
 Clicking a facet switches it between **No**, **Yes** and **Maybe**; every facet starts as No.
 Two profiles can be laid over each other to see where they agree and what is worth talking about.
 
-![Screenshot: sunburst chart with facets marked Yes, Maybe and No](docs/screenshot.jpg)
+[![Screenshot: sunburst chart with facets marked Yes, Maybe and No](docs/screenshot.jpg)](https://polymory.github.io/smorgasbord/)
 
-- No build step and no dependencies: plain HTML, CSS and JavaScript.
-- Everything stays in the browser (`localStorage`). There is no server, no analytics and no external fonts.
-- Export/import as Markdown, save as PNG, and share via a link (the state lives in the `#` part of the URL).
-- Compare your profile with someone else's exported file or shared link.
-- Light and dark mode follow the system setting.
-- German, English, Spanish and French (switch with **DE / EN / ES / FR** at the top right; the first visit follows the browser language).
-- It also works if you just open `index.html` directly.
+**[What is a smorgasbord?](#what-is-a-smorgasbord)** · **[How to use it](#how-to-use-it)** · **[For developers](#for-developers)** · **[Credits](#credits)**
 
-## Using it
+## What is a smorgasbord?
+
+A [smörgåsbord](https://en.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord) is a Swedish buffet with many dishes
+to choose from; the word combines *smörgås* (open sandwich) and *bord* (table). Applied to relationships,
+it means that people choose together what belongs in their relationship, instead of taking a fixed package
+such as "friendship" or "marriage". The idea comes from
+[relationship anarchy](https://en.wikipedia.org/wiki/Relationship_anarchy), a term popularised by Andie Nordgren.
+According to the [Multiamory podcast](https://www.multiamory.com/podcast/339-the-smorgasbord-of-relationships),
+Lyrica Lawrence and Heather Orr of Vancouver Polyamory created the original Relationship Anarchy Smorgasbord
+in 2016, and Maxx Hill developed it further in 2018 and 2019. It is meant to start conversations and to
+describe a relationship, not to prescribe one, and it works for relationships of any kind.
+
+## How to use it
 
 - **Click a facet** (or focus it with <kbd>Tab</kbd> and press <kbd>Enter</kbd>/<kbd>Space</kbd>) to cycle
   No → Yes → Maybe. Below the chart, the facets are listed by state.
-- **DE / EN / ES / FR** switches the language of the page and the facet labels. The choice is remembered.
+- **DE / EN / ES / FR** at the top right switches the language of the page and the facet labels. The first visit
+  follows the browser language; after that, your choice is remembered.
 - **Relationship name** (optional) appears in the centre of the chart, in exports and in shared links.
 - Your choices are saved automatically in the browser and come back after a reload.
+- Light and dark mode follow the system setting.
 
 | Button | What it does |
 | --- | --- |
@@ -60,7 +70,14 @@ Nothing is sent anywhere by the app. A shared link carries your answers inside t
 which browsers do not send to the server, but anyone who has the link can read them. Share links
 and exported files only with people you want to see them.
 
-## Files
+## For developers
+
+- No build step and no dependencies: plain HTML, CSS and JavaScript.
+- No server, no analytics and no external fonts. The state lives in `localStorage` and, for shared links,
+  in the `#` part of the URL.
+- It also works if you just open `index.html` directly.
+
+### Files
 
 | File | Contents |
 | --- | --- |
@@ -92,7 +109,7 @@ Add a block for the language code to `window.I18N` in `i18n.js` (copy the `en` b
 add `label_<code>` to the facets in `data.js`, and add a button with `data-lang="<code>"` to the
 `.lang` group in `index.html` (buttons are sorted alphabetically by language code). Missing texts fall back to English.
 
-## Running locally
+### Running locally
 
 Open `index.html` in a browser. Alternatively, serve the folder, for example:
 
@@ -102,7 +119,7 @@ python3 -m http.server
 
 and open <http://localhost:8000/>.
 
-## Publishing on GitHub Pages
+### Publishing on GitHub Pages
 
 1. Create a repository on GitHub and push this folder to the `main` branch.
 2. On GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
